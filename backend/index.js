@@ -8,7 +8,7 @@ import { errorHandler } from "./middlewares/errorMiddleware.js";
 const APP = express();
 
 APP.use(express.json());
-APP.use(cors({origin:"https://mern-task-manager-ashy-kappa.vercel.app"}));
+APP.use(cors({origin:"https://mern-todo-client-eoba.onrender.com"}));
 APP.use(router);
 APP.use(errorHandler);
 
