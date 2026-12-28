@@ -6,7 +6,7 @@ import useTaskStore from "../../store/taskStore.js";
 import useAuthStore from "../../store/authStore.js";
 import { useNavigate } from "react-router";
 import Button from "../../components/Button.jsx";
-
+import Input from "../../components/Input.jsx";
 const Home = () =>{
     
     const navigate = useNavigate();
@@ -57,13 +57,12 @@ const Home = () =>{
                 <div className="title" 
                 style={{textAlign:'center',paddingTop:'0.4rem'}}>
 
-                    <h1>Task manager mern
-                        {" "} <button onClick={()=>{logoutUser()}}>
-                            logout
-                        </button>
+                    <h1 className="font-mono text-lg font-bold">Task manager mern
                     </h1>
                     <h5>
                         {user.email}
+                        {" "} <Button onClick={()=>{logoutUser()}} text={"Logout"} style={'p-1 bg-red-500 rounded text-lg shadow-md transition-transform duration-300 hover:-translate-y-1.5'}/>
+
                     </h5>
 
                 </div>
@@ -72,15 +71,17 @@ const Home = () =>{
                     
                     <div className="addTask">
                         
-                        <input type="text" 
+                        <Input type="text" 
                         placeholder="enter task name"
+                        style={'bg-orange-400 p-1 rounded mx-1 my-2 shadow-md focus:outline-none'}
                         onChange={(e)=>setTask(e.target.value)} value={task}/>
 
-                        <input type="text" 
+                        <Input type="text" 
                         placeholder="enter description"
+                        style={'bg-orange-400 p-1 rounded mx-1 my-2 shadow-md focus:outline-none'}
                         onChange={(e)=>setDescription(e.target.value)} value={description}/>
 
-                        <Button text={"Add"} style={"bg-blue-400 p-2 rounded shadow-md font-bold transition-transform duration-300 hover:-translate-y-1.5 cursor-pointer"} onClick={addTask} type={""}/>
+                        <Button text={"Add"} style={"bg-blue-400 p-2 rounded shadow-md font-bold transition-transform duration-300 hover:bg-red-400"} onClick={addTask} type={""}/>
                         
                     </div>
 

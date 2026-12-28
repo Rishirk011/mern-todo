@@ -1,5 +1,5 @@
-export default function Input({type,placeholder,onChange,style}) {
+export default function Input({type,placeholder,onChange,style,value}) {
   return (
-    <input type={type} placeholder={placeholder} onChange={onChange} className={`${style}`}/>
+    <input type={type} placeholder={placeholder} onChange={onChange} className={`${style}`} value={value}/>
   )
 }
