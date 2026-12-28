@@ -1,7 +1,7 @@
 import {Route, Routes, Navigate} from "react-router" ;
-import SignUp from "./pages/signup/SignUp";
-import Login from "./pages/login/Login";
-import Home from "./pages/home/Home";
+import SignUp from "./pages/SignUp";
+import Login from "./pages/Login";
+import Home from "./pages/Home";
 import useAuthStore from "./store/authStore";
 
 

@@ -1,12 +1,11 @@
-import EditComponent from "../../components/EditComp.jsx";
-import styles from '../home/home.module.css';
-import ListItem from "../../components/ListItem.jsx";
+import EditComponent from "../components/EditComp.jsx";
+import ListItem from "../components/ListItem.jsx";
 import { useEffect, useState } from "react";
-import useTaskStore from "../../store/taskStore.js";
-import useAuthStore from "../../store/authStore.js";
+import useTaskStore from "../store/taskStore.js";
+import useAuthStore from "../store/authStore.js";
 import { useNavigate } from "react-router";
-import Button from "../../components/Button.jsx";
-import Input from "../../components/Input.jsx";
+import Button from "../components/Button.jsx";
+import Input from "../components/Input.jsx";
 const Home = () =>{
     
     const navigate = useNavigate();
@@ -50,12 +49,11 @@ const Home = () =>{
 
 
     return <>
-        <div className={styles.container}>
+        <div className={'min-h-screen flex justify-center items-center'}>
             
             <div className="sub-container">
             
-                <div className="title" 
-                style={{textAlign:'center',paddingTop:'0.4rem'}}>
+                <div className="title text-center pt-1">
 
                     <h1 className="font-mono text-lg font-bold">Task manager mern
                     </h1>
@@ -85,9 +83,9 @@ const Home = () =>{
                         
                     </div>
 
-                    <div className={styles.taskList}>
+                    <div className={'max-w-full w-[450px] min-h-[100px] max-h-[400px] overflow-y-scroll h-full bg-fuchsia-300 text-center mt-1 p-2 rounded-md'}>
                         
-                        <ul style={{listStyle:'none', textAlign:'center'}}>
+                        <ul className="text-center list-none">
                              
                             {
                                 tasks && tasks.map((item)=>(
