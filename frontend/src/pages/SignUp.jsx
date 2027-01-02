@@ -27,9 +27,10 @@ const SignUp = () =>{
             return;
         }
 
-        await registerUser(userName, email, password);
-        
-        navigate('/');
+        const registered = await registerUser(userName, email, password);
+        if (registered) {
+            navigate('/');
+        }
 
     }
 

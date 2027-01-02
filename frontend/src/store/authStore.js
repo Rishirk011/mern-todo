@@ -28,10 +28,12 @@ const useAuthStore = create((set)=>({
             localStorage.setItem('user',JSON.stringify(data));
 
             set({token:data.token,error:null,user:data});
+            return true;
             
         }
         catch(err){
             set({error:err.message})
+            return false;
         }
     },
 
@@ -54,10 +56,12 @@ const useAuthStore = create((set)=>({
             localStorage.setItem('token',data.token);
             localStorage.setItem('user',JSON.stringify(data));
             set({token:data.token,error:null,user:data});
+            return true;
             
         }
         catch(err){
-            console.log(err.message);
+            set({error:err.message});
+            return false;
         }
     },
 

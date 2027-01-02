@@ -22,7 +22,7 @@ const protect = (asyncHandler(async (req,res,next) => {
         }
     }
     if(!token){
-        res.status(400);
+        res.status(401);
         throw new Error("no token provided");
     }
 

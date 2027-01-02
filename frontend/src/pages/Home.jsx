@@ -18,15 +18,13 @@ const Home = () =>{
     const {
         tasks,
         getTasks, 
-        addTasks, 
-        updateTasks, 
-        deleteTasks
+        addTasks
     } = useTaskStore();
 
     const {user} = useAuthStore();
     useEffect(()=>{
         getTasks();
-    },[])
+    },[getTasks])
 
     const logoutUser = () =>{
         logOut();

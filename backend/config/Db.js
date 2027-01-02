@@ -1,15 +1,12 @@
 import mongoose from 'mongoose';
 
 export const connectDb = async () => {
-    
-    await mongoose.connect(process.env.DATABASE_URL || 5000)
-    .then(()=>{
-        console.log("db connected successfully");
-    })
-    .catch((err)=>{
-        console.log(err.message);
-    })
+    if (!process.env.DATABASE_URL) {
+        throw new Error("DATABASE_URL is not configured");
+    }
 
+    await mongoose.connect(process.env.DATABASE_URL);
+    console.log("db connected successfully");
 }
 
 

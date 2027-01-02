@@ -22,9 +22,10 @@ const Login = () => {
             return;
         }
 
-        await loginUser(email,password);
-        
-        navigate('/');
+        const loggedIn = await loginUser(email,password);
+        if (loggedIn) {
+            navigate('/');
+        }
     }
 
     return <div className={'h-screen flex justify-center items-center'}>
